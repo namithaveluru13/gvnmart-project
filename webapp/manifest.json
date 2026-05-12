@@ -1,0 +1,71 @@
+{
+  "_version": "1.83.0",
+  "sap.app": {
+    "id": "gvnmart",
+    "type": "application",
+    "title": "GVN Mart",
+    "description": "Product App",
+    "applicationVersion": {
+      "version": "1.0.0"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+
+    "rootView": {
+      "viewName": "gvnmart.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "rootApp"
+    },
+
+    "dependencies": {
+      "libs": {
+        "sap.m": {},
+        "sap.ui.layout": {}
+      }
+    },
+
+    "models": {},
+
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "gvnmart.view",
+        "controlId": "app",               
+        "controlAggregation": "pages",
+        "async": true
+      },
+
+      "routes": [
+        {
+          "pattern": "",
+          "name": "main",
+          "target": "main"
+        },
+        {
+          "pattern": "detail/{id}",
+          "name": "detail",
+          "target": "detail"
+        }
+      ],
+
+      "targets": {
+        "main": {
+          "viewName": "View1"
+        },
+        "detail": {
+          "viewName": "Detail"
+        }
+      }
+    }
+  }
+}

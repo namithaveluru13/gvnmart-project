@@ -1,0 +1,208 @@
+<mvc:View
+    controllerName="gvnmart.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+
+    <Page title="Product Details" level="H2" showNavButton="true" navButtonPress="onBack">
+        <content>
+            <VBox class="sapUiSmallMargin">
+
+                <VBox class="sapUiSmallMarginBottom sapUiSmallMarginTop">
+                    <HBox alignItems="Center">
+                        <core:Icon
+                            src="sap-icon://product"
+                            size="2.5rem"
+                            color="#5B738B"
+                            class="sapUiMediumMarginEnd"/>
+                        <VBox justifyContent="Center">
+                            <Text
+                                text="{detail>/header/subcategory}"
+                                class="sapUiTinyMarginBottom"/>
+                            <Title
+                                text="{detail>/header/name}"
+                                level="H2"
+                                class="sapUiTinyMarginBottom"/>
+                            <HBox alignItems="Center">
+                                <Text
+                                    text="ID: {detail>/header/id}"
+                                    class="sapUiSmallMarginEnd"/>
+                                <ObjectStatus
+                                    text="{detail>/header/status}"
+                                    state="Success"/>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <l:Grid defaultSpan="L6 M6 S12" class="sapUiSmallMarginBottom">
+                    <l:content>
+
+                        <!-- Basic Information -->
+                        <Table
+                            items="{detail>/basicRows}"
+                            showSeparators="Inner"
+                            backgroundDesign="Solid"
+                            showNoData="false">
+                            <columns>
+                                <!-- section heading-->
+                                <Column
+                                    width="45%"
+                                    styleClass="sapUiTableColSorted">
+                                    <Label text="Basic Information" level="H2" design="Bold"/>
+                                </Column>
+                                <Column>
+                                    <Text text=""/>
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text text="{detail>field}"/>
+                                        <Text text="{detail>value}"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+
+                        <!-- Supplier Information -->
+                        <Table
+                            items="{detail>/supplierRows}"
+                            showSeparators="Inner"
+                            backgroundDesign="Solid"
+                            showNoData="false">
+                            <columns>
+                                <Column width="45%">
+                                    <Label text="Supplier Information" level="H2" design="Bold"/>
+                                </Column>
+                                <Column>
+                                    <Text text=""/>
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text text="{detail>field}"/>
+                                        <Text text="{detail>value}"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+
+                    </l:content>
+                </l:Grid>
+
+                <l:Grid defaultSpan="L6 M6 S12" class="sapUiSmallMarginBottom">
+                    <l:content>
+
+                        <!-- Pricing & Tax -->
+                        <Table
+                            items="{detail>/pricingRows}"
+                            showSeparators="Inner"
+                            backgroundDesign="Solid"
+                            showNoData="false">
+                            <columns>
+                                <Column width="45%">
+                                    <Label text="Pricing &amp; Tax" level="H2" design="Bold"/>
+                                </Column>
+                                <Column>
+                                    <Text text=""/>
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text text="{detail>field}"/>
+                                        <Text text="{detail>value}"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+
+                        <!-- Product Specifications -->
+                        <Table
+                            items="{detail>/specRows}"
+                            showSeparators="Inner"
+                            backgroundDesign="Solid"
+                            showNoData="false">
+                            <columns>
+                                <Column width="45%">
+                                    <Label text="Product Specifications" level="H2" design="Bold"/>
+                                </Column>
+                                <Column>
+                                    <Text text=""/>
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text text="{detail>field}"/>
+                                        <Text text="{detail>value}"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+
+                    </l:content>
+                </l:Grid>
+
+                <l:Grid defaultSpan="L6 M6 S12" class="sapUiSmallMarginBottom">
+                    <l:content>
+
+                        <!-- Inventory Details -->
+                        <Table
+                            items="{detail>/inventoryRows}"
+                            showSeparators="Inner"
+                            backgroundDesign="Solid"
+                            showNoData="false">
+                            <columns>
+                                <Column width="45%">
+                                    <Label text="Inventory Details" level="H2" design="Bold"/>
+                                </Column>
+                                <Column>
+                                    <Text text=""/>
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text text="{detail>field}"/>
+                                        <Text text="{detail>value}"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+
+                        <!-- Audit Information -->
+                        <Table
+                            items="{detail>/auditRows}"
+                            showSeparators="Inner"
+                            backgroundDesign="Solid"
+                            showNoData="false">
+                            <columns>
+                                <Column width="45%">
+                                    <Label text="Audit Information" level="H2" design="Bold"/>
+                                </Column>
+                                <Column>
+                                    <Text text=""/>
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text text="{detail>field}"/>
+                                        <Text text="{detail>value}"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+
+                    </l:content>
+                </l:Grid>
+
+            </VBox>
+        </content>
+    </Page>
+
+</mvc:View>

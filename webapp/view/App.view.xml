@@ -1,0 +1,10 @@
+<mvc:View
+    controllerName="gvnmart.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <!-- 🔥 THIS ID MUST MATCH manifest controlId -->
+    <App id="app"/>
+
+</mvc:View>

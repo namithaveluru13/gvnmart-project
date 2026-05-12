@@ -1,0 +1,122 @@
+<mvc:View
+    controllerName="gvnmart.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:custom="gvnmart.control">
+<App>
+<Page title="GVN Mart">
+
+    <headerContent>
+        <Button
+            icon="sap-icon://grid"
+            type="Transparent"
+            press="onProductSwitchPress"/>
+    </headerContent>
+
+    <content>
+       <VBox id="mainContainer" width="100%" height="100%">
+
+            <!-- SEARCH + FILTER + RESET -->
+            <HBox
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                class="sapUiSmallMarginBottom">
+
+                <!-- LEFT SIDE -->
+                <HBox alignItems="Center">
+
+                    <!-- SEARCH -->
+                    <custom:SearchControl
+                        id="searchControl"
+                        tableId="productTable"/>
+
+                    <!-- FACET FILTER -->
+                    <FacetFilter
+                        id="facetFilter"
+                        type="Simple"
+                        showReset="true"
+                        confirm="onFacetFilter"
+                        reset="onFacetReset"
+                        class="sapUiTinyMarginBegin">
+
+                        <lists>
+                            <!-- CATEGORY -->
+                            <FacetFilterList key="category" title="Category" multiSelect="true" showRemoveIcon="true">
+                                <items>
+                                    <FacetFilterItem text="Footwear" key="Footwear"/>
+                                    <FacetFilterItem text="Groceries" key="Groceries"/>
+                                    <FacetFilterItem text="Beauty Products" key="Beauty Products"/>
+                                    <FacetFilterItem text="Household Items" key="Household Items"/>
+                                    <FacetFilterItem text="Toys" key="Toys"/>
+                                    <FacetFilterItem text="Stationery Products" key="Stationery Products"/>
+                                    <FacetFilterItem text="Fashion Accessories" key="Fashion Accessories"/>
+                                </items>
+                            </FacetFilterList>
+
+                            <!-- SUBCATEGORY -->
+                            <FacetFilterList key="subcategory" title="Subcategory" multiSelect="true"  showRemoveIcon="true">
+                                <items>
+                                    <FacetFilterItem text="Shoes" key="Shoes"/>
+                                    <FacetFilterItem text="Slippers" key="Slippers"/>
+                                    <FacetFilterItem text="Snacks" key="Snacks"/>
+                                    <FacetFilterItem text="Pulses" key="Pulses"/>
+                                    <FacetFilterItem text="Creams" key="Creams"/>
+                                    <FacetFilterItem text="Perfumes" key="Perfumes"/>
+                                    <FacetFilterItem text="Cleaning" key="Cleaning"/>
+                                    <FacetFilterItem text="Hygiene" key="Hygiene"/>
+                                    <FacetFilterItem text="Battery Toys" key="Battery Toys"/>
+                                    <FacetFilterItem text="Non-Battery Toys" key="Non-Battery Toys"/>
+                                    <FacetFilterItem text="School Products" key="School Products"/>
+                                    <FacetFilterItem text="College Products" key="College Products"/>
+                                    <FacetFilterItem text="Hair Accessories" key="Hair Accessories"/>
+                                    <FacetFilterItem text="Fashion Accessories" key="Fashion Accessories"/>
+                                </items>
+                            </FacetFilterList>
+                        </lists>
+
+                    </FacetFilter>
+                    <Label
+                        id="productCountText"
+                        text="Products: 0"
+                        level="H1" design="Bold"
+                        class="sapUiTinyMarginBegin"/>
+
+                </HBox>
+
+                <!-- RIGHT SIDE -->
+                <custom:ResetControl reset="onResetEvent"/>
+
+            </HBox>
+
+            <!-- TABLE -->
+            <Table id="productTable" items="{/products}">
+
+                <columns>
+                    <Column><Label text="Product ID" level="H2" design="Bold"/></Column>
+                    <Column><Label text="Name" level="H2" design="Bold"/></Column>
+                    <Column><Label text="Category" level="H2" design="Bold"/></Column>
+                    <Column><Label text="Price" level="H2" design="Bold"/></Column>
+                    <Column><Label text="Stock" level="H2" design="Bold"/></Column>
+                    <Column><Label text="Action" level="H2" design="Bold"/></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{id}"/>
+                            <Text text="{name}"/>
+                            <Text text="{category}"/>
+                            <Text text="{= '$' + ${price} }"/>
+                            <Text text="{stock}"/>
+                            <Button text="View" press="onViewPress"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </VBox>
+    </content>
+</Page>
+</App>
+</mvc:View>
